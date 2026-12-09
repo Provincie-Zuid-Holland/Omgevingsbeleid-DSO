@@ -1,8 +1,8 @@
 <Motivering eId="{{ motivering_eid }}" wId="{{ motivering_wid }}">
     <Kop>
-        {% if motivering.nummer is not none %}
+        {%- if motivering.nummer is not none %}
         <Nummer>{{ motivering.nummer }}</Nummer>
-        {% endif %}
+        {%- endif %}
         <Opschrift>{{ motivering.opschrift }}</Opschrift>
     </Kop>
     {{ inhoud }}

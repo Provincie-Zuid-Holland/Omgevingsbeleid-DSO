@@ -1,0 +1,23 @@
+<Motivering eId="acc" wId="pv28_301__acc">
+    <Kop>
+        <Nummer>I</Nummer>
+        <Opschrift>1. Opschrift</Opschrift>
+    </Kop>
+    <Divisietekst eId="acc__content_o_1" wId="pv28__acc__content_o_1"><Inhoud><Al>Content 1</Al></Inhoud></Divisietekst>
+    <Bijlage eId="acc__cmp_I" wId="pv28_301__acc__cmp_I">
+    <Kop>
+        <Label>Bijlage</Label>
+        <Nummer>I</Nummer>
+        <Opschrift>1. Bijlage</Opschrift>
+    </Kop>
+    <Divisietekst eId="acc__cmp_I__content_o_1" wId="pv28__acc__cmp_I__content_o_1"><Inhoud><Al>Content bijlage 1 <ExtRef soort="JOIN" ref="/join/id/pubdata/pv28/2025/omgevingsvisie-1/nld@2025-11-25;401">pdf_besluit-pdf-1.pdf</ExtRef></Al></Inhoud></Divisietekst>
+</Bijlage>
+<Bijlage eId="acc__cmp_II" wId="pv28_301__acc__cmp_II">
+    <Kop>
+        <Label>Bijlage</Label>
+        <Nummer>II</Nummer>
+        <Opschrift>2. Bijlage</Opschrift>
+    </Kop>
+    <Divisietekst eId="acc__cmp_II__content_o_1" wId="pv28__acc__cmp_II__content_o_1"><Inhoud><Al>Content bijlage 2</Al></Inhoud></Divisietekst>
+</Bijlage>
+</Motivering>

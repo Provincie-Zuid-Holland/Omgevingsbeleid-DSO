@@ -12,7 +12,7 @@ class BesluitPdfFactory(Factory):
         return BesluitPdf(
             id=self.id,
             uuid=self.get_uuid_from_id(TypeEnum.BESLUIT_PDF, self.id),
-            filename=f"besluit-pdf-{id}",
+            filename=f"besluit-pdf-{self.id}.pdf",
             title=title,
             binary=title.encode(),
             frbr=self.frbr,

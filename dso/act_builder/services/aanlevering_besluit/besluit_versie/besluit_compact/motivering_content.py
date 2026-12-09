@@ -1,6 +1,10 @@
 from bs4 import BeautifulSoup
 
-from dso.act_builder.services.services.appendices_service import AppendicesService, AppendixDestination
+from dso.act_builder.services.services.appendices_service import (
+    AppendicesService,
+    AppendixDestination,
+    PdfTitleStrategy,
+)
 
 from ......models import PublicationSettings
 from ......services.tekst.tekst import Divisietekst
@@ -12,7 +16,10 @@ from .....state_manager.state_manager import StateManager
 class MotiveringContent:
     def __init__(self, state_manager: StateManager):
         self._state_manager: StateManager = state_manager
-        self._appendices_service: AppendicesService = AppendicesService(state_manager)
+        self._appendices_service: AppendicesService = AppendicesService(
+            state_manager,
+            pdf_title_strategy=PdfTitleStrategy.FILENAME,
+        )
 
     def create(self) -> str:
         settings: PublicationSettings = self._state_manager.input_data.publication_settings
