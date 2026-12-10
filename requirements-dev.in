@@ -1,7 +1,0 @@
-ruff
-debugpy
-ipython
-devtools
-bandit
-pytest
-PyYaml

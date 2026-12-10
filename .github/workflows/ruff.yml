@@ -14,15 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.13"
+          enable-cache: true
 
-      - name: Install Ruff
-        run: |
-          RUFF_PIN="$(grep -m1 -E '^ruff==' requirements-dev.txt)"
-          echo "Installing $RUFF_PIN"
-          python -m pip install "$RUFF_PIN"
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Ruff check
         run: make check

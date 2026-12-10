@@ -1,55 +1,41 @@
 .DEFAULT_GOAL := help
 default: help;
-.PHONY: help
+.PHONY: help uv-upgrade generate check check-fix format fix test testx testcase coverage
+RUN := uv run
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
-
-.PHONY: prepare-env
-VENV   := .venv
-PYTHON := $(shell pyenv which python)
-
-prepare-env:
-	@echo "→ Creating virtualenv at $(VENV)/…"
-	@$(PYTHON) -m venv $(VENV)
-	@echo "→ Activating $(VENV) and upgrading pip…"
-	@. $(VENV)/bin/activate && pip install --upgrade pip
-	@echo "→ Installing runtime dependencies…"
-	@. $(VENV)/bin/activate && pip install -r requirements.txt
-	@echo "→ Installing development dependencies…"
-	@. $(VENV)/bin/activate && pip install -r requirements-dev.txt
-	@echo "✅ Environment ready! Activate with: source $(VENV)/bin/activate"
+uv-upgrade: ## Upgrade all locked dependencies
+	uv lock --upgrade
+	uv sync
 
 
-MAIN_FILE ?= ./input/01-hello-world/main.json
+MAIN_FILE ?= ./input/01-initial
 OUTPUT_DIR ?= ./output/
-generate:
-	@python -m dso.cmds generate $(MAIN_FILE) $(OUTPUT_DIR)
-
-pip-sync:
-	pip install -U "pip<26.2" pip pip-tools
-	pip-sync requirements.txt requirements-dev.txt
-
-pip-compile:
-	pip install -U "pip<26.2" pip pip-tools
-	pip-compile requirements.in
-	pip-compile requirements-dev.in
-
-pip-upgrade:
-	pip install -U "pip<26.2" pip pip-tools
-	pip-compile --upgrade requirements.in
-	pip-compile --upgrade requirements-dev.in
+generate: ## Generate a publication from MAIN_FILE into OUTPUT_DIR for testing purposes
+	@$(RUN) python -m dso.cmds generate $(MAIN_FILE) $(OUTPUT_DIR)
 
 check: ## Check without fixing via Ruff
-	python -m ruff check dso/ tests/
+	$(RUN) ruff check dso/ tests/
 
 check-fix: ## Fix issues found by Ruff
-	python -m ruff check --fix dso/ tests/
+	$(RUN) ruff check --fix dso/ tests/
 
 format: ## Format code via Ruff
-	python -m ruff format dso/ tests/
+	$(RUN) ruff format dso/ tests/
 
 fix: check-fix format ## Fix and Format the code via Ruff
 
-test:
-	pytest tests/unit/
+test: ## Run the unit tests
+	$(RUN) pytest tests/unit/
+
+testx: ## Run the unit tests verbose
+	$(RUN) pytest tests/unit/ -v
+
+testcase: ## Run tests matching a name, e.g. make testcase case=test_name
+	@test -n "$(case)" || (echo "Usage: make testcase case=<test_name>"; exit 1)
+	$(RUN) pytest tests/unit/ -k "$(case)"
+
+coverage: ## Run tests with coverage and make a HTML report
+	$(RUN) pytest tests/unit/ --cov=dso --cov-report=html

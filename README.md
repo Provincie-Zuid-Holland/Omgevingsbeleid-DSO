@@ -35,8 +35,7 @@ All Dutch provinces, municipalities, and water boards must publish their environ
 
 ### Requirements
 
-- Python 3.13+
-- All dependencies listed in `requirements.txt`
+- [uv](https://docs.astral.sh/uv/) (installs Python 3.13+ and all dependencies from `uv.lock`)
 
 ### Setup
 
@@ -45,10 +44,8 @@ All Dutch provinces, municipalities, and water boards must publish their environ
 git clone https://github.com/Provincie-Zuid-Holland/Omgevingsbeleid-DSO.git
 cd Omgevingsbeleid-DSO
 
-# Install dependencies
-make pip-sync
-# or
-pip install -r requirements.txt -r requirements-dev.txt
+# Install dependencies (incl. dev group)
+uv sync
 ```
 
 ## Usage
@@ -59,10 +56,10 @@ Generate a publication from an input scenario:
 
 ```bash
 # Using make
-make generate MAIN_FILE=./input/01-initial/main.json OUTPUT_DIR=./output/
+make generate MAIN_FILE=./input/01-initial OUTPUT_DIR=./output/
 
-# Using Python directly
-python -m dso.cmds generate ./input/01-initial ./output/
+# Using uv directly
+uv run python -m dso.cmds generate ./input/01-initial ./output/
 ```
 
 ### As a Python Library
@@ -127,23 +124,26 @@ make fix
 
 ```bash
 # Run all tests
-pytest
+uv run pytest
 
 # Run specific test
-pytest tests/unit/test_file.py -v
+uv run pytest tests/unit/test_file.py -v
 
 # Run with debugging
-pytest -s
+uv run pytest -s
 ```
 
 ### Dependency Management
 
 ```bash
-# Update dependencies
-make pip-compile
+# Add a dependency (use --dev for dev-only)
+uv add <package>
+
+# Re-lock after editing pyproject.toml
+uv lock
 
 # Upgrade all dependencies
-make pip-upgrade
+make uv-upgrade
 ```
 
 ## Architecture

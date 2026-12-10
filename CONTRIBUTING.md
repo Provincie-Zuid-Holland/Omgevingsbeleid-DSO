@@ -33,7 +33,7 @@ As an open-source project developed by Provincie Zuid-Holland for use by all Dut
 
 Before contributing, ensure you have:
 
-- Python 3.13+ installed (preferably via `pyenv`)
+- [uv](https://docs.astral.sh/uv/) installed (it manages Python 3.13+ for you)
 - Git configured with your GitHub account
 - Familiarity with the project's [README](README.md)
 - Understanding of the Dutch Environmental Act (Omgevingswet) context is helpful
@@ -58,16 +58,12 @@ Before contributing, ensure you have:
 
 4. **Set up the development environment**
    ```bash
-   # Create and activate virtual environment
-   make prepare-env
-   source .venv/bin/activate
+   # Create .venv and install all dependencies (incl. dev)
+   uv sync
    
    # Copy and configure environment variables
    cp .env.example .env
    # Edit .env with your local settings
-
-   # Install python dependencies
-   make pip-sync
    ```
 
 5. **Create a feature branch**
@@ -162,7 +158,7 @@ make testx
 make testcase case=test_name
 
 # Run with coverage report
-python -m pytest --cov=dso --cov-report=html
+make coverage
 ```
 
 ### Writing Tests
