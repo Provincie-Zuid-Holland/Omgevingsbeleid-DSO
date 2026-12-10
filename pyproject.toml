@@ -43,18 +43,17 @@ dependencies = [
     "typing_extensions",
 ]
 
-optional-dependencies.dev = [
+[dependency-groups]
+dev = [
     "bandit",
     "debugpy",
     "devtools",
     "ipython",
     "pytest",
+    "pytest-cov",
     "pyyaml",
     "ruff",
 ]
-
-# [project.scripts]
-# dso-generate = "dso.cli:main"
 
 [tool.setuptools_scm]
 
